@@ -1,0 +1,8 @@
+{
+  "name": "OpenRadar3D v1.1",
+  "description": "Visualizador 3D en tiempo real del Aeropuerto Adolfo Suárez Madrid-Barajas (LEMD) con tráfico aéreo mediante FlightAware, Flightradar24 y ADS-B en vivo.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
