@@ -896,11 +896,6 @@ export function RadarOverlay({
               </>
             )}
           </div>
-          {isAlphanumericAtc && (
-            <div className="text-[11px] text-slate-400">
-              {t.radar.alphanumericAtcNote}
-            </div>
-          )}
           {flightDetails?.registeredOwner && (
             <div className="text-[11px] text-slate-400 truncate">
               {t.radar.ownerOperator}: {flightDetails.registeredOwner}
@@ -1326,38 +1321,48 @@ export function RadarOverlay({
         </div>
 
         {/* Mobile Bottom Zone: Selected Flight Card (when active) OR Collapsible Airport Card + Upward Drawers */}
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-30 px-2.5 pb-[max(0.65rem,env(safe-area-inset-bottom))]">
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-30">
           {selectedFlightPanel ? (
-            <div className="relative w-full">{selectedFlightPanel}</div>
+            <div className="relative w-full px-2.5 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+              {selectedFlightPanel}
+            </div>
           ) : (
             <div ref={airportMenuRef} className="pointer-events-none relative w-full">
-              {mobileAirportCollapsed ? (
-                <div className="flex justify-start">
-                  <button
-                    type="button"
-                    onClick={() => setMobileAirportCollapsed(false)}
-                    aria-label={t.radar.showAirportCard}
-                    aria-expanded={false}
-                    className="pointer-events-auto flex min-h-[44px] items-center gap-2 rounded-xl border border-white/15 bg-[#0B101B]/95 px-3.5 py-2 text-xs font-medium text-slate-200 shadow-2xl hover:border-white/25 hover:text-white transition-colors cursor-pointer"
-                  >
-                    <ChevronUp className="h-4 w-4 text-sky-400 shrink-0" />
-                    <span className="font-mono-tabular font-semibold text-white">
-                      {airport.iata}
-                    </span>
-                    <span aria-hidden="true" className="text-slate-600">·</span>
-                    <span className="font-mono-tabular text-slate-300">{flights.length}</span>
-                    <span aria-hidden="true" className="text-slate-600">·</span>
-                    <span className="text-slate-300 whitespace-nowrap">{t.radar.showAirportCard}</span>
-                  </button>
-                </div>
-              ) : (
-                <div className="pointer-events-auto w-full">
-                  {/* Airport Selector & Flight List open upward above the bottom card */}
-                  {airportMenuDropdown}
-                  {flightListDrawer}
-                  {airportCardBox}
-                </div>
-              )}
+              {/* Left-edge reveal tab when bottom airport card is minimized (mirrors top controls tab) */}
+              <button
+                type="button"
+                onClick={() => setMobileAirportCollapsed(false)}
+                aria-label={t.radar.showAirportCard}
+                aria-expanded={!mobileAirportCollapsed}
+                className={`absolute left-0 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-40 flex min-h-[44px] items-center gap-1.5 rounded-r-xl border-y border-r border-white/15 bg-[#0B101B]/95 pl-2.5 pr-3 py-2 text-xs font-medium text-slate-200 shadow-2xl transition-all duration-200 cursor-pointer ${
+                  mobileAirportCollapsed
+                    ? 'pointer-events-auto translate-x-0 opacity-100'
+                    : 'pointer-events-none -translate-x-full opacity-0'
+                }`}
+              >
+                <ChevronUp className="h-3.5 w-3.5 text-sky-400 shrink-0" />
+                <span className="font-mono-tabular font-semibold text-white">
+                  {airport.iata}
+                </span>
+                <span aria-hidden="true" className="text-slate-500">·</span>
+                <span className="font-mono-tabular text-slate-300">{flights.length}</span>
+                <ChevronRight className="h-3.5 w-3.5 text-slate-400 shrink-0" />
+              </button>
+
+              {/* Bottom Airport Card + Upward Drawers (slides down out of view when minimized) */}
+              <div
+                aria-hidden={mobileAirportCollapsed}
+                className={`w-full px-2.5 pb-[max(0.75rem,env(safe-area-inset-bottom))] transition-all duration-200 ease-out ${
+                  mobileAirportCollapsed
+                    ? 'pointer-events-none translate-y-[calc(100%+20px)] opacity-0'
+                    : 'pointer-events-auto translate-y-0 opacity-100'
+                }`}
+              >
+                {/* Airport Selector & Flight List open upward above the bottom card */}
+                {!mobileAirportCollapsed && airportMenuDropdown}
+                {!mobileAirportCollapsed && flightListDrawer}
+                {airportCardBox}
+              </div>
             </div>
           )}
         </div>

@@ -243,14 +243,14 @@ export default function App() {
   }, []);
 
   return (
-    <div className="flex h-screen w-screen flex-col overflow-hidden bg-[#070B12]">
+    <div className="flex h-full w-full flex-col overflow-hidden bg-[#070B12]">
       <TopNavBar
         activePage={activePage}
         onNavigate={setActivePage}
         onOpenBugReport={() => setBugModalOpen(true)}
       />
 
-      <main className="relative flex-1 overflow-hidden">
+      <main className="relative flex-1 min-h-0 overflow-hidden">
         {/* Keep 3D WebGL scene mounted for instant return without reinitializing textures */}
         <div
           className={`absolute inset-0 ${

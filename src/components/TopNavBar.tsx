@@ -50,12 +50,12 @@ export function TopNavBar({ activePage, onNavigate, onOpenBugReport }: TopNavBar
 
   return (
     <header className="relative z-40 shrink-0 border-b border-white/10 bg-[#090D16]/95 backdrop-blur-sm">
-      <div className="mx-auto flex h-14 max-w-[1440px] items-center justify-between gap-4 sm:gap-8 px-4 sm:px-6">
+      <div className="mx-auto flex h-14 max-w-[1440px] items-center justify-between gap-2 sm:gap-8 px-2.5 sm:px-6">
         {/* Zone 1: Brand Logo + Wordmark + BETA indicator */}
         <button
           type="button"
           onClick={() => handleSelect('radar')}
-          className="flex items-center gap-2.5 whitespace-nowrap shrink-0 group cursor-pointer"
+          className="flex items-center gap-1.5 sm:gap-2.5 min-w-0 whitespace-nowrap group cursor-pointer"
           title={t.nav.brandTitle}
         >
           {!logoFailed && (
@@ -63,13 +63,13 @@ export function TopNavBar({ activePage, onNavigate, onOpenBugReport }: TopNavBar
               src="/recursos/logo.png"
               alt="Logo OpenRadar3D"
               onError={() => setLogoFailed(true)}
-              className="h-8 w-auto max-w-[36px] object-contain shrink-0"
+              className="h-7 sm:h-8 w-auto max-w-[28px] sm:max-w-[36px] object-contain shrink-0"
             />
           )}
-          <span className="font-display text-base sm:text-lg font-bold tracking-tight text-white group-hover:text-sky-300 transition-colors">
+          <span className="font-display text-sm sm:text-lg font-bold tracking-tight text-white group-hover:text-sky-300 transition-colors truncate">
             OpenRadar3D
           </span>
-          <span className="rounded bg-red-600 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white leading-none">
+          <span className="rounded bg-red-600 px-1 sm:px-1.5 py-0.5 text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-white leading-none shrink-0">
             BETA
           </span>
         </button>
@@ -101,7 +101,7 @@ export function TopNavBar({ activePage, onNavigate, onOpenBugReport }: TopNavBar
         </nav>
 
         {/* Zone 3: Language Switcher + Red Bug Report button (top-right) + mobile menu trigger */}
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           {/* Language Dropdown */}
           <div ref={langMenuRef} className="relative">
             <button
@@ -110,7 +110,7 @@ export function TopNavBar({ activePage, onNavigate, onOpenBugReport }: TopNavBar
               aria-label={t.nav.languageLabel}
               aria-haspopup="listbox"
               aria-expanded={langMenuOpen}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-white/12 bg-white/5 px-2.5 py-1.5 text-xs font-medium text-slate-200 hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex h-8 sm:h-auto items-center gap-1 sm:gap-1.5 rounded-lg border border-white/12 bg-white/5 px-2 sm:px-2.5 py-1.5 text-xs font-medium text-slate-200 hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               <Languages className="h-3.5 w-3.5 text-sky-400 shrink-0" />
               <span className="font-mono-tabular">{languageOption.shortLabel}</span>
@@ -169,11 +169,11 @@ export function TopNavBar({ activePage, onNavigate, onOpenBugReport }: TopNavBar
             }}
             aria-label={t.nav.reportBugAria}
             title={t.nav.reportBugAria}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-red-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-red-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#090D16] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex h-8 w-8 min-[430px]:w-auto sm:h-auto items-center justify-center gap-1.5 rounded-lg bg-red-600 px-0 min-[430px]:px-2.5 sm:px-3 py-1.5 text-xs font-semibold text-white hover:bg-red-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#090D16] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
             <Bug className="h-3.5 w-3.5 shrink-0" />
             <span className="hidden sm:inline">{t.nav.reportBug}</span>
-            <span className="sm:hidden">Bug</span>
+            <span className="hidden min-[430px]:inline sm:hidden">Bug</span>
           </button>
 
           <button
@@ -181,7 +181,7 @@ export function TopNavBar({ activePage, onNavigate, onOpenBugReport }: TopNavBar
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-label={mobileMenuOpen ? t.nav.closeMenu : t.nav.openMenu}
             aria-expanded={mobileMenuOpen}
-            className="rounded-lg border border-white/10 p-2 text-slate-300 hover:bg-white/10 hover:text-white transition-colors md:hidden cursor-pointer"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 text-slate-300 hover:bg-white/10 hover:text-white transition-colors md:hidden shrink-0 cursor-pointer"
           >
             {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
